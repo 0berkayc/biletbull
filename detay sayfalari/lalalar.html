@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlik Detayı - BiletBull</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/detay sayfalari/ornek.css">
+    <script src="/assets/js/redirect.js"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="/index.html" class="back-link">
+            <i class="fa-solid fa-chevron-left"></i> Tüm Etkinlikler
+        </a>
+    </header>
+
+    <div class="container">
+        <aside class="poster-column">
+            <div class="poster-wrapper">
+                <img src="/assets/img/concert gallery/lalalar.jpeg" alt="Etkinlik Posteri" class="event-poster">
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1 class="event-title">Lalalar - Konseri</h1>
+
+            <div class="ticket-card">
+                <div class="ticket-info">
+                    <div class="date-time">
+                        <i class="fa-regular fa-calendar"></i> 23 Ocak Cuma • <i class="fa-regular fa-clock"></i> 22.00
+                    </div>
+                    <div class="seat-type">
+                        <i class="fa-solid fa-chair"></i> Genel Giriş
+                    </div>
+                    <div class="price">700 ₺</div>
+                </div>
+                <div class="ticket-action">
+                    <button class="btn-buy" onclick="redirectToPayment('Lalalar', '23 Ocak Cuma', '22.00', '700', 'Genel Giriş')">BİLET AL</button>
+                </div>
+            </div>
+
+            <section class="event-description">
+                <h3 class="section-title">Etkinlik Hakkında</h3>
+                <div class="desc-card">
+                    <p><strong>Elektronik müziğin dinamik grubu Lalalar, Zorlu PSM’de sahne alıyor!</strong></p>
+                    <br>
+                    <p>Synth'ler, güçlü ritimler ve kendine özgü sound'larıyla bilinen Lalalar, izleyenlere eşsiz bir görsel ve işitsel deneyim sunacak. Elektronik müziğin sınırlarını zorlayan bu konseri kaçırmayın.</p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar-column">
+            
+            <div class="widget-card">
+                <h3>Mekan</h3>
+                <div class="venue-header">
+                    <div class="logo-box">PSM</div>
+                    <div class="venue-info">
+                        <strong>Zorlu PSM</strong>
+                    </div>
+                </div>
+                <div class="venue-actions">
+                    <button class="btn-pill" onclick="window.open('https://maps.app.goo.gl/SYgJcYfjjjmRuRPCA')"><i class="fa-solid fa-location-arrow"></i> Yol Tarifi</button>
+                </div>
+                
+                <hr>
+                
+                <h4 class="other-events-title">BU MEKANDAKİ DİĞER ETKİNLİKLER</h4>
+                <ul class="other-events-list">
+                    <li>
+                        <div class="circle-placeholder"></div>
+                        <span>Adamlar</span>
+                    </li>
+                    <li>
+                        <div class="circle-placeholder"></div>
+                        <span>Büyük Ev Ablukada</span>
+                    </li>
+                </ul>
+            </div>
+
+        </aside>
+    </div>
+
+</body>
+</html>

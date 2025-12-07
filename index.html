@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>BiletBull - Ucuza Etkinlik Biletleri</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <!-- =======================================================
+  * Template Name: Eventix
+  * Template URL: https://bootstrapmade.com/eventix-bootstrap-events-website-template/
+  * Updated: Sep 06 2025 with Bootstrap v5.3.8
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <h1 class="sitename">BiletBull</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Ana Sayfa</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="duyurular.html">Duyurular</a></li>
+          <li class="dropdown"><a href="#speakers"><span>Etkinlikler</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="index.html#konser">Konser</a></li>
+              <li><a href="index.html#tiyatro">Tiyatro</a></li>
+              <li><a href="index.html#standup">Stand Up</a></li>
+              <li><a href="index.html#workshop">Workshop</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a href="admin.html" class="btn btn-primary" style="background-color: #6c5ce7;">admin</a>
+
+      <a href="login.html" class="btn btn-primary" style="background-color: #6c5ce7;">Giriş Yap / Kayıt Ol</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <br><br><br>
+      <div class="my-hero-slider">
+        <div class="slider-track" id="sliderTrack">
+            
+            <div class="slide-item" onclick="alert('Öğrenci mailiyle kaydolan herkese tüm etkinliklerde %25 indirim!')" style="background-image: url('assets/img/gallery/Gemini_Generated_Image_gl5ssxgl5ssxgl5s.png');">
+                
+            </div>
+    
+            <div class="slide-item" onclick="alert('Kış indirimleri başladı! Seçili etkinliklerde %50 indirim!')" style="background-image: url('assets/img/gallery/kisindirim.png');">
+                
+            </div>
+    
+            <a href="detay sayfalari/evgenygrinko.html" class="slide-item" style="background-image: url('assets/img/gallery/Gemini_Generated_Image_rw0v5rw0v5rw0v5r.png');">
+            </a>
+    
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    
+    
+    <!-- Schedule Section -->
+    <section id="schedule" class="schedule section">
+      <div class="announcement-section">
+        <div class="container-grid">
+            
+            <div class="announcement-card">
+                <h3>Yılbaşı Özel İndirimi Başladı!</h3>
+                <p>Tüm tiyatro biletlerinde yıl sonuna kadar geçerli %20 indirim fırsatını kaçırmayın.</p>
+                <span class="date">15 Aralık 2025</span>
+            </div>
+    
+            <div class="announcement-card">
+                <h3>Ölü'n Bizi Ayırana Dek - İptal</h3>
+                <p>Oyuncumuzun rahatsızlığı nedeniyle Kadıköy gösterimi ileri bir tarihe ertelenmiştir.</p>
+                <span class="date">21 Aralık 2025</span>
+            </div>
+    
+            <div class="announcement-card">
+                <h3>Amadeus Biletleri Satışta</h3>
+                <p>Zorlu PSM'de sahnelenecek dev prodüksiyon için biletlerinizi hemen alın.</p>
+                <span class="date">06 Ocak 2026</span>
+            </div>
+    
+            <div class="announcement-card">
+                <h3>Sistem Bakımı Hakkında</h3>
+                <p>10 Ocak gecesi 03.00 - 05.00 saatleri arasında ödeme sistemlerinde bakım yapılacaktır.</p>
+                <span class="date">10 Ocak 2026</span>
+            </div>
+    
+            <div class="announcement-card">
+                <h3>Doğu Demirkol - Ek Seans</h3>
+                <p>Yoğun istek üzerine 14 Ocak akşamı için yeni koltuklar satışa açılmıştır.</p>
+                <span class="date">14 Ocak 2026</span>
+            </div>
+    
+            <div class="announcement-card">
+                <h3>Otopark Girişleri Hakkında</h3>
+                <p>Caddebostan Kültür Merkezi etkinlikleri için otopark girişi arka sokağa alınmıştır.</p>
+                <span class="date">20 Ocak 2026</span>
+            </div>
+    
+        </div>
+      </div>
+    </section><!-- /Schedule Section -->
+
+
+
+    <!-- Speakers Section -->
+    <section id="speakers" class="speakers section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h1>Tüm Etkinlikler</h1>
+      </div>
+      <!-- Section Title -->
+      <div id="konser" class="container section-title" data-aos="fade-up">
+        <h2>Konserler</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-4">  <!--Konserler-->
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/adamlar.jpeg" alt="adamlar" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/adamlar.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>ADAMLAR</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">10 Ocak Cumartesi - 21.00</p>
+                <p class="speaker-bio">999 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/buyuk ev.jpeg" alt="buyuk ev ablukada" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/buyukev.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>BÜYÜK EV ABLUKADA</h4>
+                <p class="speaker-title">JJ Arena</p>
+                <p class="speaker-company">10 Ocak Cumartesi - 21.00</p>
+                <p class="speaker-bio">1200 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/cagri sinci.jpeg" alt="cagri sinci" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/cagrisinci.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>ÇAĞRI SİNCİ</h4>
+                <p class="speaker-title">Bostancı Gösteri Merkezi</p>
+                <p class="speaker-company">11 Ocak Pazar - 20.00</p>
+                <p class="speaker-bio">600 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/canozan.jpeg" alt="can ozan" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/canozan.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>CAN OZAN</h4>
+                <p class="speaker-title">Volkswagen Arena</p>
+                <p class="speaker-company">14 Ocak Çarşamba - 22.00</p>
+                <p class="speaker-bio">1300 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/cem adrian.jpeg" alt="adamlar" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/cemadrian.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>CEM ADRİAN</h4>
+                <p class="speaker-title">Küçükçiftlik Park</p>
+                <p class="speaker-company">16 Ocak Cuma - 21.00</p>
+                <p class="speaker-bio">1100 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/duman.jpeg" alt="duman" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/duman.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>DUMAN</h4>
+                <p class="speaker-title">Bostancı Gösteri Merkezi</p>
+                <p class="speaker-company">16 Ocak Cuma - 21.00</p>
+                <p class="speaker-bio">1000 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/evgeny.jpeg" alt="evgeny grinko" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/evgenygrinko.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>EVGENY GRİNKO</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">17 Ocak Cumartesi - 21.00</p>
+                <p class="speaker-bio">2500 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/fazil say.jpeg" alt="fazil say" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/fazilsay.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>FAZIL SAY</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">17 Ocak Cumartesi - 23.00</p>
+                <p class="speaker-bio">2200 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/hayko cepkin.jpeg" alt="hayko cepkin" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/haykocepkin.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>HAYKO CEPKİN</h4>
+                <p class="speaker-title">Valkswagen Arena</p>
+                <p class="speaker-company">18 Ocak Pazar - 21.30</p>
+                <p class="speaker-bio">1300 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/hidra.jpeg" alt="hidra" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/hidra.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>HİDRA</h4>
+                <p class="speaker-title">Küçükçiftlik Park</p>
+                <p class="speaker-company">21 Ocak Çarşamba - 21.00</p>
+                <p class="speaker-bio">550 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/kayra.jpeg" alt="kayra" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/kayra.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>KAYRA</h4>
+                <p class="speaker-title">JJ Arena</p>
+                <p class="speaker-company">23 Ocak Cuma - 21.00</p>
+                <p class="speaker-bio">500 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/lalalar.jpeg" alt="lalalar" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/lalalar.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>LALALAR</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">23 Ocak Cuma - 22.00</p>
+                <p class="speaker-bio">700 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/mor ve otesi.jpeg" alt="mvo" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/mvo.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>MOR VE ÖTESİ</h4>
+                <p class="speaker-title">Bostancı Gösteri Merkezi</p>
+                <p class="speaker-company">24 Ocak Cumartesi - 21.00</p>
+                <p class="speaker-bio">1750 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/no1.jpeg" alt="no1" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/no1.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>NO.1</h4>
+                <p class="speaker-title">Küçükçiftlik Park</p>
+                <p class="speaker-company">24 Ocak Cumartesi - 21.00</p>
+                <p class="speaker-bio">650 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/redd.jpeg" alt="redd" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/redd.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>REDD</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">25 Ocak Pazar - 21.15</p>
+                <p class="speaker-bio">750 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/saniser.jpeg" alt="saniser" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/saniser.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>ŞANIŞER</h4>
+                <p class="speaker-title">JJ Arena</p>
+                <p class="speaker-company">28 Ocak Çarşamba - 20.00</p>
+                <p class="speaker-bio">300 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/serdar ortac.jpeg" alt="serdar ortac" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/serdarortac.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>SERDAR ORTAÇ</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">30 Ocak Cuma - 21.30</p>
+                <p class="speaker-bio">2000 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/son feci.jpeg" alt="sfb" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/sfb.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>SON FECİ BİSİKLET</h4>
+                <p class="speaker-title">Bostancı Gösteri Merkezi</p>
+                <p class="speaker-company">31 Ocak Cumartesi - 21.45</p>
+                <p class="speaker-bio">735 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/stabil.jpeg" alt="stabil" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/stabil.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>STABİL</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">31 Ocak Cumartesi - 21.00</p>
+                <p class="speaker-bio">350 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/turkodiroma.jpeg" alt="turkodiroma" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/turko.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>TURKODİROMA</h4>
+                <p class="speaker-title">Küçükçiftlik Park</p>
+                <p class="speaker-company">1 Şubat Pazar - 19.00</p>
+                <p class="speaker-bio">150 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/concert gallery/yalın.jpeg" alt="yalin" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/yalin.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>YALIN</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">2 Şubat Pazartesi - 21.00</p>
+                <p class="speaker-bio">2300 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+        </div>
+
+      </div>
+      
+      <br><br>
+      
+      <!--Section Title-->
+      <div id="tiyatro" class="container section-title" data-aos="fade-up">
+        <h2>Tiyatro Oyunları</h2>
+      </div><!--End Section Title-->
+      
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-4"><!--Tiyatrolar-->
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/tiyatro gallery/icimizdeki-seytan-oyunu-76752.png.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/icimizdeki-seytan.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <div class="speaker-badge">KIŞ İNDİRİMİ</div>
+                <h4>İçimizdeki Şeytan Oyunu</h4>
+                <p class="speaker-title">Bakırköy AyDem Sahne</p>
+                <p class="speaker-company">13 Aralık Cumartesi - 18.00</p>
+                <p class="speaker-bio">150 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+  
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/tiyatro gallery/subliminal-mesajlar-oyunu-71626.jpeg.avif" alt="subliminal mesajlar oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/subliminal.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <div class="speaker-badge">KIŞ İNDİRİMİ</div>
+                <h4>Subliminal Mesajlar Oyunu</h4>
+                <p class="speaker-title">Bakırköy AyDem Sahne</p>
+                <p class="speaker-company">14 Aralık Pazar - 20.00</p>
+                <p class="speaker-bio">125 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+  
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/tiyatro gallery/lukus-hayat-kabare-64264.jpeg.avif" alt="lukus hayat" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/lukus.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <div class="speaker-badge">KIŞ İNDİRİMİ</div>
+                <h4>Lüküs Hayat Kabare</h4>
+                <p class="speaker-title">All Saints Moda Kilisesi</p>
+                <p class="speaker-company">14 Ocak Çarşamba - 18.30</p>
+                <p class="speaker-bio">150 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+  
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/tiyatro gallery/insan--musveddesi-15287.webp.avif" alt="insan musveddesi" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/insanmusveddesi.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <div class="speaker-badge">KIŞ İNDİRİMİ</div>
+                <h4>İnsan Müsveddesi</h4>
+                <p class="speaker-title">Maltepe Yaşar Kemal Kültür Merkezi</p>
+                <p class="speaker-company">6 Ocak Salı - 21.00</p>
+                <p class="speaker-bio">300 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+  
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/tiyatro gallery/olun-bizi-ayirana-dek-oyunu-62499.jpg.avif" alt="olun bizi" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/olunbizi.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <div class="speaker-badge">KIŞ İNDİRİMİ</div>
+                <h4>Ölü'n Bizi Ayırana Dek Oyunu</h4>
+                <p class="speaker-title">Caddebostan Kültür Merkezi</p>
+                <p class="speaker-company">21 Aralık Pazar - 21.00</p>
+                <p class="speaker-bio">615 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+  
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/tiyatro gallery/amadeus-84029.png.avif" alt="amadeus" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/amadeus.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <div class="speaker-badge">KIŞ İNDİRİMİ</div>
+                <h4>Amadeus</h4>
+                <p class="speaker-title">Zorlu PSM</p>
+                <p class="speaker-company">6 Ocak Salı - 19.30</p>
+                <p class="speaker-bio">850 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+        </div>
+
+      </div>
+
+      <br><br>
+      
+      <div id="standup" class="container section-title" data-aos="fade-up">
+        <h2>Stand-Up Gösterileri</h2>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/standup gallery/dogu-demirkol-36736.jpg.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/dogudemirkol.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>Doğu Demirkol</h4>
+                <p class="speaker-title">Fulya Sanat</p>
+                <p class="speaker-company">9 Aralık Salı - 20.30</p>
+                <p class="speaker-bio">1500 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/standup gallery/tutkum-bogusmak-show-99385.png.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/tutkum.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>Tutkum Boğuşmak Show</h4>
+                <p class="speaker-title">Dada Salon Kabarett İstanbul</p>
+                <p class="speaker-company">20 Aralık Cumartesi - 20.30</p>
+                <p class="speaker-bio">1350 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/standup gallery/yusuf-bilal-altintas-entel-maganda-stand-up-70365.png.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/yusufbilal.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>Entel Maganda</h4>
+                <p class="speaker-title">Kadıköy Sineması</p>
+                <p class="speaker-company">13 Aralık Cumartesi - 21.30</p>
+                <p class="speaker-bio">500 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+        </div>
+      </div>
+
+      <br><br>
+      
+      <div id="workshop" class="container section-title" data-aos="fade-up">
+        <h2>Workshoplar</h2>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/workshop gallery/highlights-in-turkiye-workshop-parfum-yapim-atolyesi-97484.jpg.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/parfum.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>Parfüm Yapım Atolyesi</h4>
+                <p class="speaker-title">Highlights In İstanbul</p>
+                <p class="speaker-company">11 Aralık Perşembe - 14.30</p>
+                <p class="speaker-bio">1100 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/workshop gallery/highlights-in-turkiye-workshop-taki-tasarim-atolyesi--68667.jpg.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/taki.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>Takı Tasarım Atölyesi</h4>
+                <p class="speaker-title">Highlights In İstanbul</p>
+                <p class="speaker-company">12 Aralık Cuma - 14.30</p>
+                <p class="speaker-bio">1100 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="speaker-card">
+              <div class="speaker-image">
+                <img src="assets/img/workshop gallery/highlights-in-workshop-ebru-atolyesi-36329.jpg.avif" alt="içimizdeki şeytan oyunu" class="img-fluid">
+                <div class="speaker-overlay">
+                  <div class="satin-al-btn">
+                    <a href="detay sayfalari/ebru.html" aria-label="Bilet Al">Bilet Al</a>
+                  </div>
+                </div>
+              </div>
+              <div class="speaker-content">
+                <h4>Ebru Atölyesi</h4>
+                <p class="speaker-title">Highlights In İstanbul</p>
+                <p class="speaker-company">13 Aralık Cumartesi - 14.30</p>
+                <p class="speaker-bio">2000 TL</p>
+              </div>
+            </div>
+          </div><!-- End Speaker Card -->
+        </div>
+      </div>
+
+    </section><!-- /Speakers Section -->
+
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="/index.html" class="logo d-flex align-items-center">
+            <span class="sitename">BiletBull</span>
+          </a>
+          <p class="mt-3">
+            Hayatın ritmini yakala! En sevdiğiniz konserler, tiyatrolar ve festivaller tek tıkla elinizin altında. 
+            Eğlenceye giden en güvenilir yol.
+          </p>
+        </div>
+
+        <div class="col-lg-3 col-md-6 footer-links">
+          <h4>Hızlı Linkler</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="#speakers">Etkinlikler</a></li>
+            <li><a href="/contact.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6 footer-contact">
+          <h4>Bize Ulaşın</h4>
+          <p> Kabaoğlu, Baki Komsuoğlu bulvarı No:515</p>
+          <p>Umuttepe, 41001 İzmit/Kocaeli</p>
+          <p class="mt-3"><strong>Telefon:</strong> <span>+90 212 555 12 34</span></p>
+          <p><strong>Email:</strong> <span>info@biletbull.com</span></p>
+          
+          <div class="social-links d-flex mt-4">
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">BiletBull</strong> <span>Tüm Hakları Saklıdır</span></p>
+      <div class="credits">
+        Designed by <a href="https://github.com/0berkayc" target="_blank">0berkayc</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

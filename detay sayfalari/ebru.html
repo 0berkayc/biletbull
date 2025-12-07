@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebru Atölyesi - BiletBull</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/detay sayfalari/ornek.css">
+    <script src="/assets/js/redirect.js"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="/index.html" class="back-link">
+            <i class="fa-solid fa-chevron-left"></i> Tüm Etkinlikler
+        </a>
+    </header>
+
+    <div class="container">
+        <aside class="poster-column">
+            <div class="poster-wrapper">
+                <img src="/assets/img/workshop gallery/highlights-in-turkiye-workshop-ebru-atolyesi-2.jpg.avif" alt="Ebru Atölyesi Posteri" class="event-poster">
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1 class="event-title">Ebru Atölyesi</h1>
+
+            <div class="ticket-card">
+                <div class="ticket-info">
+                    <div class="date-time">
+                        <i class="fa-regular fa-calendar"></i> 13 Aralık Cumartesi • <i class="fa-regular fa-clock"></i> 14.30
+                    </div>
+                    <div class="seat-type">
+                        <i class="fa-solid fa-paint-roller"></i> Kategori: Atölye VIP Katılım
+                    </div>
+                    <div class="price">2000 ₺</div>
+                </div>
+                <div class="ticket-action">
+                    <button class="btn-buy" onclick="redirectToPayment('Ebru Atölyesi', '13 Aralık Cumartesi', '14.30', '2000', 'Atölye VIP Katılım')">BİLET AL</button>
+                </div>
+            </div>
+
+            <section class="event-description">
+                <h3 class="section-title">Etkinlik Hakkında</h3>
+                <div class="desc-card">
+                    <p><strong>Suyun üzerinde renklerin dansıyla, geleneksel Ebru sanatının mistik dünyasına adım atın!</strong></p>
+                    <br>
+                    <p>Uzman bir sanatçı eşliğinde, bu kadim sanatı deneyimleyecek ve kendi benzersiz desenlerinizi oluşturacaksınız. Atölye ücretine tüm malzemeler ve oluşturulan eserleri çerçeveleme hizmeti dahildir. Highlights In İstanbul'un huzurlu atmosferinde gerçekleşecektir.</p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar-column">
+            
+            <div class="widget-card">
+                <h3>Mekan</h3>
+                <div class="venue-header">
+                    <div class="logo-box">HL</div>
+                    <div class="venue-info">
+                        <strong>Highlights In İstanbul</strong>
+                    </div>
+                </div>
+                <div class="venue-actions">
+                    <button class="btn-pill"><i class="fa-solid fa-location-arrow"></i> Yol Tarifi</button>
+                </div>
+                
+                <hr>
+                
+                <h4 class="other-events-title">BU MEKANDAKİ DİĞER ETKİNLİKLER</h4>
+                <ul class="other-events-list">
+                    <li>
+                        <div class="circle-placeholder"></div>
+                        <a href="parfum.html">Parfüm Yapım Atölyesi</a>
+                    </li>
+                    <li>
+                        <div class="circle-placeholder"></div>
+                        <a href="taki.html">Takı Tasarım Atölyesi</a>
+                    </li>
+                </ul>
+            </div>
+
+        </aside>
+    </div>
+
+</body>
+</html>

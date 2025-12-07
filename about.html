@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Hakkımızda</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+
+    <style>
+        /* --- Temel Ayarlar --- */
+        :root {
+            --primary-color: #6c5ce7; /* Etkinlik sitesi için canlı mor */
+            --secondary-color: #a29bfe;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Başlık Alanı --- */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* --- Misyon & Vizyon Bölümü (Yan Yana Kutular) --- */
+        .mv-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .mv-box {
+            flex: 1;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .mv-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .mv-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .mv-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- Şirket Hakkında & Grafikler Bölümü --- */
+        .about-story-section {
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap; /* Mobilde alta geçsin diye */
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .story-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .story-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .story-text p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        /* İstatistik Grafikleri (Basit CSS Grid) */
+        .stats-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            min-width: 300px;
+        }
+
+        .stat-card {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- Responsive (Mobil) Ayarlar --- */
+        @media (max-width: 768px) {
+            .mv-section {
+                flex-direction: column; /* Mobilde alt alta */
+            }
+
+            .about-story-section {
+                flex-direction: column;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+     <!-- Main CSS File -->
+     <link href="assets/css/main.css" rel="stylesheet">
+     
+</head>
+<body>
+
+    <div class="container">
+        <header id="header" class="header d-flex align-items-center fixed-top">
+            <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+        
+              <a href="index.html" class="logo d-flex align-items-center">
+                <h1 class="sitename">BiletBull</h1>
+              </a>
+        
+              <nav id="navmenu" class="navmenu">
+                <ul>
+                  <li><a href="index.html" class="active">Ana Sayfa</a></li>
+                  <li><a href="about.html">Hakkımızda</a></li>
+                  <li><a href="duyurular.html">Duyurular</a></li>
+                  <li class="dropdown"><a href="#speakers"><span>Etkinlikler</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <ul>
+                      <li><a href="index.html#konser">Konser</a></li>
+                      <li><a href="index.html#tiyatro">Tiyatro</a></li>
+                      <li><a href="index.html#standup">Stand Up</a></li>
+                      <li><a href="index.html#workshop">Workshop</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="contact.html">İletişim</a></li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+              </nav>
+        
+              <a href="login.html" class="btn btn-primary" style="background-color: #6c5ce7;">Giriş Yap / Kayıt Ol</a>
+        
+            </div>
+          </header>
+          <br><br><br>
+
+            <div>
+                <h1>Biz Kimiz?</h1>
+                <p>Eğlence dünyasına açılan kapınız.</p>
+            </div>
+
+        <section class="mv-section">
+            <div class="mv-box">
+                <div class="mv-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h2>Misyonumuz</h2>
+                <p>
+                    Kullanıcılarımıza en güncel etkinlikleri, en hızlı ve güvenli altyapı ile sunmak. 
+                    Sanatseverler ile organizatörler arasında köprü kurarak, eğlenceye ulaşımı herkes için erişilebilir hale getirmek.
+                </p>
+            </div>
+
+            <div class="mv-box">
+                <div class="mv-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h2>Vizyonumuz</h2>
+                <p>
+                    Türkiye'nin ve bölgenin lider dijital biletleme platformu olmak. 
+                    Teknoloji odaklı çözümlerimizle etkinlik deneyimini bilet alımından etkinlik bitimine kadar kusursuz bir yolculuğa dönüştürmek.
+                </p>
+            </div>
+        </section>
+
+        <section class="about-story-section">
+            
+            <div class="story-text">
+                <h2>Hikayemiz</h2>
+                <p>
+                    2020 yılında, müziğe ve sanata tutkun küçük bir ekip olarak yola çıktık. Amacımız karmaşık bilet alma süreçlerini ortadan kaldırmaktı. Bugün, binlerce organizatöre ev sahipliği yapan dev bir platforma dönüştük.
+                </p>
+                <p>
+                    Sadece bilet satmıyoruz; anılar biriktirmenize yardımcı oluyoruz. Altyapımızda kullandığımız en son güvenlik teknolojileri ile (SSL, 3D Secure) verilerinizi koruyor, kullanıcı dostu arayüzümüzle zaman kazandırıyoruz.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">5M+</span>
+                    <span class="stat-label">Satılan Bilet</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">1200+</span>
+                    <span class="stat-label">Etkinlik</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">%99</span>
+                    <span class="stat-label">Müşteri Memnuniyeti</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Canlı Destek</span>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <footer id="footer" class="footer position-relative light-background">
+
+        <div class="container footer-top">
+          <div class="row gy-4">
+    
+            <div class="col-lg-5 col-md-12 footer-about">
+              <a href="/index.html" class="logo d-flex align-items-center">
+                <span class="sitename">BiletBull</span>
+              </a>
+              <p class="mt-3">
+                Hayatın ritmini yakala! En sevdiğiniz konserler, tiyatrolar ve festivaller tek tıkla elinizin altında. 
+                Eğlenceye giden en güvenilir yol.
+              </p>
+            </div>
+    
+            <div class="col-lg-3 col-md-6 footer-links">
+              <h4>Hızlı Linkler</h4>
+              <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="about.html">Hakkımızda</a></li>
+                <li><a href="#speakers">Etkinlikler</a></li>
+                <li><a href="/contact.html">İletişim</a></li>
+              </ul>
+            </div>
+    
+            <div class="col-lg-4 col-md-6 footer-contact">
+              <h4>Bize Ulaşın</h4>
+              <p> Kabaoğlu, Baki Komsuoğlu bulvarı No:515</p>
+              <p>Umuttepe, 41001 İzmit/Kocaeli</p>
+              <p class="mt-3"><strong>Telefon:</strong> <span>+90 212 555 12 34</span></p>
+              <p><strong>Email:</strong> <span>info@biletbull.com</span></p>
+              
+              <div class="social-links d-flex mt-4">
+                <a href="#"><i class="bi bi-twitter-x"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+    
+          </div>
+        </div>
+    
+        <div class="container copyright text-center mt-4">
+          <p>© <span>Copyright</span> <strong class="px-1 sitename">BiletBull</strong> <span>Tüm Hakları Saklıdır</span></p>
+          <div class="credits">
+            Designed by <a href="https://github.com/0berkayc" target="_blank">0berkayc</a>
+          </div>
+        </div>
+    
+      </footer>
+
+</body>
+</html>

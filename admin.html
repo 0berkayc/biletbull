@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiletBull Tek Sayfa Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GENEL DEĞİŞKENLER VE AYARLAR --- */
+        :root {
+            --primary-purple: #635BFF; 
+            --accent-yellow: #FFC107;  
+            --dark-navy: #1A1B41;      
+            --text-dark: #333333;
+            --sidebar-text: #EBE9FF;   
+            --bg-light: #F8F9FA;       
+            --success-green: #28a745;
+            --danger-red: #dc3545;
+            --gray-passive: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth; /* Yumuşak kaydırma efekti */
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--dark-navy);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 22px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--sidebar-text);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary-purple);
+        }
+
+        .sidebar a:hover {
+            background-color: var(--primary-purple);
+            color: white;
+        }
+        .sidebar a:hover i { color: white; }
+
+        /* --- ANA İÇERİK --- */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        /* --- KART VE FORM YAPISI --- */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 40px; /* Bölümler arası boşluk */
+            border-top: 4px solid var(--primary-purple);
+        }
+
+        .card-header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: var(--dark-navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Form Elemanları (Önceki koddan aynen alındı) */
+        .form-group { margin-bottom: 15px; }
+        .form-row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark-navy); }
+        
+        input, select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+            font-size: 14px; outline: none; transition: all 0.3s; background-color: #fdfdfd;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
+        }
+        textarea { resize: vertical; height: 100px; }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;
+            font-size: 16px; font-weight: bold; transition: 0.2s;
+        }
+        .btn-yellow { background-color: var(--accent-yellow); color: var(--dark-navy); }
+        .btn-yellow:hover { background-color: #e0a800; }
+        .btn-purple { background-color: var(--primary-purple); color: white; }
+        .btn-purple:hover { background-color: #4f47d9; }
+
+        .checkbox-group { display: flex; align-items: center; }
+        .checkbox-group input { width: auto; margin-right: 10px; accent-color: var(--primary-purple); }
+
+        /* --- YENİ TABLO TASARIMI --- */
+        .table-container {
+            overflow-x: auto; /* Mobil uyumluluk için */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: var(--dark-navy);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+
+        /* Tablo Görseli */
+        .table-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* Durum Rozetleri */
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+        }
+        .badge-active { background-color: var(--success-green); }
+        .badge-passive { background-color: var(--gray-passive); }
+        .badge-warning { background-color: var(--accent-yellow); color: var(--dark-navy); }
+        .badge-danger { background-color: var(--danger-red); }
+
+        /* Tablo Butonları */
+        .action-btn {
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+            color: white;
+        }
+        .btn-edit { background-color: var(--primary-purple); }
+        .btn-delete { background-color: var(--danger-red); }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-ticket"></i> BiletBull Admin</h2>
+        <a href="#new-content"><i class="fa-solid fa-plus"></i> Yeni Ekle</a>
+        <a href="#events-list"><i class="fa-solid fa-calendar-days"></i> Etkinlikler</a>
+        <a href="#announcements-list"><i class="fa-solid fa-bullhorn"></i> Duyurular</a>
+        <a href="#users-list"><i class="fa-solid fa-users"></i> Kullanıcılar</a>
+        <a href="index.html" style="margin-top: auto;"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <h1>Yönetim Paneli</h1>
+            <span>Hoşgeldin, <strong>Admin</strong></span>
+        </div>
+
+        <div id="new-content">
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-calendar-plus" style="color: var(--primary-purple);"></i> Yeni Etkinlik Ekle
+                </div>
+                <form>
+                    <div class="form-row">
+                        <div class="col form-group">
+                            <label>Etkinlik Adı</label>
+                            <input type="text" placeholder="Örn: Büyük Ev Ablukada">
+                        </div>
+                        <div class="col form-group">
+                            <label>Kategori</label>
+                            <select>
+                                <option>Konser</option>
+                                <option>Tiyatro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col form-group">
+                            <label>Mekan</label>
+                            <input type="text" placeholder="Örn: Küçükçiftlik Park">
+                        </div>
+                        <div class="col form-group">
+                            <label>Tarih</label>
+                            <input type="datetime-local">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col form-group">
+                            <label>Fiyat (TL)</label>
+                            <input type="number" placeholder="0.00">
+                        </div>
+                        <div class="col form-group">
+                            <label>Stok</label>
+                            <input type="number" placeholder="500">
+                        </div>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="featured">
+                        <label for="featured" style="margin-bottom:0; cursor:pointer;">Öne Çıkar (Slider)</label>
+                    </div>
+                    <button type="button" class="btn btn-yellow">Etkinliği Kaydet</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-bullhorn" style="color: var(--primary-purple);"></i> Yeni Duyuru Ekle
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label>Duyuru Başlığı</label>
+                        <input type="text" placeholder="Örn: İndirim Başladı!">
+                    </div>
+                    <div class="form-group">
+                        <label>Tip</label>
+                        <select>
+                            <option value="info">Bilgi</option>
+                            <option value="warning">Uyarı</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-purple">Duyuruyu Yayınla</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="events-list" class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-list" style="color: var(--primary-purple);"></i> Tüm Etkinlikler
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Görsel</th>
+                            <th>Etkinlik Adı</th>
+                            <th>Tarih</th>
+                            <th>Fiyat</th>
+                            <th>Stok</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="https://via.placeholder.com/50" class="table-img" alt="afiş"></td>
+                            <td><strong>Tarkan Konseri</strong><br><small>Harbiye Cemil Topuzlu</small></td>
+                            <td>20 Temmuz 2024, 21:00</td>
+                            <td>1500 TL</td>
+                            <td>45 / 5000</td>
+                            <td><span class="badge badge-active">Satışta</span></td>
+                            <td>
+                                <button class="action-btn btn-edit"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://via.placeholder.com/50" class="table-img" alt="afiş"></td>
+                            <td><strong>Hamlet Oyunu</strong><br><small>Şehir Tiyatroları</small></td>
+                            <td>15 Ağustos 2024, 20:00</td>
+                            <td>250 TL</td>
+                            <td>0 / 200</td>
+                            <td><span class="badge badge-passive">Tükendi</span></td>
+                            <td>
+                                <button class="action-btn btn-edit"><i class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="announcements-list" class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-scroll" style="color: var(--primary-purple);"></i> Aktif Duyurular
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Başlık</th>
+                            <th>Tip</th>
+                            <th>Bitiş Tarihi</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Öğrencilere %25 İndirim</td>
+                            <td><span class="badge badge-active" style="background: #17a2b8;">Bilgi</span></td>
+                            <td>01.09.2024</td>
+                            <td><span class="badge badge-active">Yayında</span></td>
+                            <td>
+                                <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Sistem Bakım Çalışması</td>
+                            <td><span class="badge badge-warning">Uyarı</span></td>
+                            <td>10.08.2024</td>
+                            <td><span class="badge badge-passive">Süresi Doldu</span></td>
+                            <td>
+                                <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="users-list" class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-users-gear" style="color: var(--primary-purple);"></i> Kayıtlı Kullanıcılar
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>E-Posta</th>
+                            <th>Kayıt Tarihi</th>
+                            <th>Rol</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ahmet Yılmaz</td>
+                            <td>ahmet@gmail.com</td>
+                            <td>05.12.2023</td>
+                            <td>Kullanıcı</td>
+                            <td>
+                                <button class="action-btn btn-delete"><i class="fa-solid fa-ban"></i> Engelle</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ayşe Demir</td>
+                            <td>ayse@biletbull.com</td>
+                            <td>01.01.2023</td>
+                            <td><span class="badge badge-active" style="background: var(--primary-purple);">Admin</span></td>
+                            <td>
+                                </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

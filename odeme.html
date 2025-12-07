@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiletBull - Ödeme Yap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #5B4DFF;
+            --primary-dark: #4032d4;
+            --accent-yellow: #FFD54F;
+            --dark-navy: #1A1B41;
+            --text-dark: #2D3436;
+            --text-light: #636e72;
+            --bg-light: #F4F3FF;
+            --white: #ffffff;
+            --success: #00b894;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 40px 20px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(91, 77, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Kısmı */
+        .header {
+            background-color: var(--white);
+            padding: 30px 40px;
+            border-bottom: 1px solid #f0f0f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-purple);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: var(--dark-navy);
+            margin: 0;
+        }
+
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr; /* Sol ve Sağ panel */
+            gap: 40px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: var(--dark-navy);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i { color: var(--primary-purple); }
+
+        /* Sol Taraf: Etkinlik Özeti */
+        .summary-section {
+            background-color: #FAFAFF;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #eee;
+            height: fit-content;
+        }
+
+        .event-card {
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .event-details p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .event-details strong {
+            color: var(--dark-navy);
+        }
+
+        .ticket-selector {
+            margin-top: 20px;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid #f0f0f5;
+        }
+
+        .ticket-row label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-navy);
+        }
+
+        .ticket-row input {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--primary-purple);
+        }
+
+        .total-price-box {
+            margin-top: 20px;
+            background-color: var(--dark-navy);
+            color: var(--accent-yellow);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Sağ Taraf: Ödeme Formu */
+        .payment-section {
+            padding-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b2bec3;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 14px 14px 45px; /* İkon için soldan boşluk */
+            border: 2px solid #f0f0f5;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: #fdfdfd;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 4px rgba(91, 77, 255, 0.1);
+            outline: none;
+            background-color: white;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .col { flex: 1; }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-purple);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(91, 77, 255, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #fafafa;
+            font-size: 13px;
+            color: #aaa;
+            border-top: 1px solid #eee;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                margin: 10px;
+            }
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="brand-logo">
+                <i class="fa-solid fa-ticket"></i> BiletBull
+            </a>
+            <h1><i class="fa-solid fa-lock" style="font-size: 16px; color: #aaa;"></i> Güvenli Ödeme</h1>
+        </div>
+
+        <div class="content">
+            
+            <div class="summary-section">
+                <h2><i class="fa-solid fa-receipt"></i> Sipariş Özeti</h2>
+                
+                <div class="event-card">
+                    <div id="event-details" class="event-details">
+                        </div>
+                </div>
+
+                <h3>Bilet Seçimi</h3>
+                <div class="ticket-selector">
+                    <div class="ticket-row">
+                        <label>Tam Bilet</label>
+                        <input type="number" id="tam-ticket-quantity" value="0" min="0">
+                    </div>
+                    <div class="ticket-row">
+                        <label>Öğrenci Bilet <small style="color:#aaa">(%25 İndirim)</small></label>
+                        <input type="number" id="ogrenci-ticket-quantity" value="0" min="0">
+                    </div>
+                </div>
+
+                <div class="total-price-box" id="total-price">
+                    0.00 ₺
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <h2><i class="fa-regular fa-credit-card"></i> Kart Bilgileri</h2>
+                <div class="payment-form">
+                    
+                    <div class="form-group">
+                        <label for="email">E-posta Adresi (Biletiniz buraya gönderilecek)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" placeholder="ornek@biletbull.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-name">Kart Üzerindeki İsim</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="card-name" placeholder="Ad Soyad">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-number">Kart Numarası</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col form-group">
+                            <label for="card-expiry">Son Kul. Tarihi</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <input type="text" id="card-expiry" placeholder="AA/YY" maxlength="5">
+                            </div>
+                        </div>
+                        <div class="col form-group">
+                            <label for="card-cvv">CVV / CVC</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-submit" id="complete-payment">
+                        <i class="fa-solid fa-check-circle"></i> Ödemeyi Tamamla
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 15px; color: #aaa; font-size: 12px;">
+                        <i class="fa-solid fa-shield-halved"></i> Ödemeniz 256-bit SSL sertifikası ile korunmaktadır.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2025 BiletBull. Tüm hakları saklıdır.</p>
+        </div>
+    </div>
+
+    <script>
+        // URL'den parametreleri al
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Varsayılan değerler (eğer URL boşsa demo amaçlı)
+        const title = urlParams.get('title') || "Örnek Etkinlik Adı";
+        const date = urlParams.get('date') || "01.01.2025";
+        const time = urlParams.get('time') || "21:00";
+        const price = parseFloat(urlParams.get('price')) || 500;
+        const category = urlParams.get('category') || "Genel";
+
+        // Etkinlik bilgilerini göster
+        const eventDetails = `
+            <p><strong>Etkinlik:</strong> <span>${title}</span></p>
+            <p><strong>Tarih:</strong> <span>${date} / ${time}</span></p>
+            <p><strong>Kategori:</strong> <span>${category}</span></p>
+            <p><strong>Birim Fiyat:</strong> <span>${price} TL</span></p>
+        `;
+        document.getElementById('event-details').innerHTML = eventDetails;
+
+        // Toplam fiyat hesaplama
+        const tamTicketQuantity = document.getElementById('tam-ticket-quantity');
+        const ogrenciTicketQuantity = document.getElementById('ogrenci-ticket-quantity');
+        const totalPriceElement = document.getElementById('total-price');
+
+        function calculateTotalPrice() {
+            let tamQuantity = parseInt(tamTicketQuantity.value) || 0;
+            let ogrenciQuantity = parseInt(ogrenciTicketQuantity.value) || 0;
+
+            if(tamQuantity < 0) tamQuantity = 0;
+            if(ogrenciQuantity < 0) ogrenciQuantity = 0;
+
+            const ogrenciPrice = price * 0.75;
+            const totalPrice = (tamQuantity * price) + (ogrenciQuantity * ogrenciPrice);
+            
+            totalPriceElement.textContent = `${totalPrice.toFixed(2)} ₺`;
+        }
+
+        tamTicketQuantity.addEventListener('input', calculateTotalPrice);
+        ogrenciTicketQuantity.addEventListener('input', calculateTotalPrice);
+
+        // Sayfa yüklendiğinde hesapla
+        calculateTotalPrice();
+
+        // Ödeme işlemi
+        document.getElementById('complete-payment').addEventListener('click', () => {
+            const email = document.getElementById('email').value.trim();
+            const cardName = document.getElementById('card-name').value.trim();
+            const cardNumber = document.getElementById('card-number').value.trim();
+            const cardExpiry = document.getElementById('card-expiry').value.trim();
+            const cardCVV = document.getElementById('card-cvv').value.trim();
+            const total = document.getElementById('total-price').textContent;
+
+            // Basit doğrulama
+            if (email && cardName && cardNumber && cardExpiry && cardCVV) {
+                if(total === "0.00 ₺") {
+                    alert('Lütfen en az bir bilet seçiniz.');
+                    return;
+                }
+                alert(`Ödeme Başarılı!\nToplam Tutar: ${total}\nBiletiniz ${email} adresine gönderildi.`);
+                // Burada backend'e post işlemi yapılır
+            } else {
+                alert('Ödeme Başarısız! Lütfen tüm bilgileri eksiksiz doldurun.');
+            }
+        });
+
+        // Kart numarası formatlama (Sadece görsel)
+        document.getElementById('card-number').addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+    </script>
+</body>
+</html>

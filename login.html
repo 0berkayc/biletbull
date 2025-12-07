@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap / Kayıt Ol - Bilet Sitesi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Temel Ayarlar ve Renk Paleti --- */
+        :root {
+            --primary-color: #6c5ce7; /* Mor */
+            --secondary-color: #a29bfe;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --white: #ffffff;
+            --bg-dark: #1e1e1e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            /* Arka Plan Görseli ve Efekti */
+            background: url('assets/img/gallery/3d-music-related-scene_23-2151125037.jpg.avif')  no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Arka plan karartma (içeriğin öne çıkması için) */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px); /* Hafif bulanıklık efekti */
+            z-index: 0;
+        }
+
+        /* --- Kart Yapısı --- */
+        .auth-container {
+            position: relative;
+            z-index: 10;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+            padding: 40px;
+        }
+
+        /* --- Tab Başlıkları (Kayıt Ol / Giriş Yap) --- */
+        .tab-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            background: transparent;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        /* --- Form Alanları --- */
+        .auth-form {
+            display: none; /* Varsayılan olarak gizli */
+            animation: fadeIn 0.5s ease;
+        }
+        .auth-form.active {
+            display: block; /* Aktif formu göster */
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 12px 12px 40px; /* Soldaki ikon için boşluk */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .auth-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+        }
+
+        /* --- Butonlar --- */
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+        }
+
+        .auth-btn:hover {
+            background-color: #5b4dd6;
+        }
+        .auth-btn:active {
+            transform: translateY(1px);
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-decoration: none;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+        .forgot-password:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Sosyal Medya Girişi --- */
+        .social-login {
+            text-align: center;
+            margin: 25px 0 15px;
+        }
+        
+        .social-login p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-icons a.google {
+            color: #db4437; /* Google Kırmızı */
+        }
+        .social-icons a.facebook {
+            color: #4267B2; /* Facebook Mavi */
+        }
+        .social-icons a:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Animasyon --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Mobil Uyumluluk --- */
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 30px 20px;
+            }
+            .tab-button {
+                padding: 10px 10px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="showForm('login')">Giriş Yap</button>
+            <button class="tab-button" onclick="showForm('register')">Kayıt Ol</button>
+        </div>
+        
+        <form id="login-form" class="auth-form active">
+            
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="auth-input" placeholder="E-posta Adresiniz" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="auth-input" placeholder="Şifreniz" required>
+            </div>
+            
+            <a href="#" class="forgot-password">Şifremi Unuttum</a>
+
+            <button type="submit" class="auth-btn">Giriş Yap</button>
+        </form>
+
+        <form id="register-form" class="auth-form">
+            
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" class="auth-input" placeholder="Adınız Soyadınız" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="auth-input" placeholder="E-posta Adresiniz" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="auth-input" placeholder="Şifre Oluşturun" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="auth-input" placeholder="Şifre Tekrarı" required>
+            </div>
+
+            <button type="submit" class="auth-btn">Hesap Oluştur</button>
+        </form>
+
+        <div class="social-login">
+            <p>veya sosyal medya hesaplarınla devam et</p>
+            <div class="social-icons">
+                <a href="#" class="google"><i class="fab fa-google-plus-g"></i></a>
+                <a href="#" class="facebook"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showForm(formId) {
+            // Tüm formları ve butonları seç
+            const forms = document.querySelectorAll('.auth-form');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            // Tüm formları gizle
+            forms.forEach(form => form.classList.remove('active'));
+            // Tüm butonlardaki aktifliği kaldır
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            // İstenen formu göster
+            document.getElementById(formId + '-form').classList.add('active');
+            
+            // Tıklanan butonu aktif yap
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
